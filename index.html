@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedRush | The OS for Hospital Patient Flow</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; scroll-behavior: smooth; }
+        .glass-nav { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+        .hero-title { letter-spacing: -0.05em; line-height: 0.9; }
+        .cta-button { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .cta-button:hover { transform: translateY(-2px); box-shadow: 0 20px 40px -12px rgba(37, 99, 235, 0.3); }
+        .phase-card { transition: all 0.4s ease; border: 1px solid #e2e8f0; }
+        .phase-card:hover { border-color: #3b82f6; transform: translateY(-5px); }
+    </style>
+</head>
+<body class="bg-white text-slate-900">
+
+    <nav class="fixed top-0 w-full glass-nav border-b border-slate-100 z-[100] px-6 py-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-2 cursor-pointer" onclick="window.scrollTo(0,0)">
+                <div class="bg-blue-600 text-white p-2 rounded-xl shadow-lg">
+                    <i class="fas fa-house-medical-circle-check"></i>
+                </div>
+                <span class="text-2xl font-extrabold tracking-tighter italic">MedRush</span>
+            </div>
+            <div class="hidden md:flex space-x-10 text-[10px] font-black uppercase tracking-widest text-slate-400">
+                <a href="#how" class="hover:text-blue-600">The Model</a>
+                <a href="#lwbs" class="hover:text-blue-600">Impact</a>
+                <a href="#onboarding" class="hover:text-blue-600">Onboarding</a>
+            </div>
+            <button onclick="document.getElementById('pilot').scrollIntoView()" class="bg-slate-900 text-white px-6 py-2 rounded-xl font-bold text-xs uppercase tracking-widest hover:bg-blue-600 transition shadow-md">
+                Get Pilot Docs
+            </button>
+        </div>
+    </nav>
+
+    <section class="pt-48 pb-32 px-8">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-24 items-center">
+            <div>
+                <span class="bg-blue-50 text-blue-600 px-4 py-1.5 rounded-full font-bold text-[10px] uppercase tracking-widest mb-8 inline-block border border-blue-100">Ontario Health Innovation</span>
+                <h1 class="hero-title text-7xl md:text-8xl font-black text-slate-900 mb-8 italic">
+                    The Waiting <br><span class="text-blue-600">Room is Home.</span>
+                </h1>
+                <p class="text-xl text-slate-500 leading-relaxed mb-10 max-w-lg font-light">
+                    MedRush targets the <strong>60% of ER volume</strong> that is non-emergent. We keep patients safely at home until their assessment is ready.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <button onclick="document.getElementById('pilot').scrollIntoView()" class="cta-button bg-blue-600 text-white px-10 py-5 rounded-2xl font-bold text-lg shadow-xl shadow-blue-200">Initiate Pilot Access</button>
+                    <div class="flex items-center space-x-4 px-6 border-l border-slate-200">
+                        <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest leading-tight">PHIPA Compliant <br>AWS Canada (Central)</p>
+                    </div>
+                </div>
+            </div>
+            <div class="relative">
+                <div class="bg-slate-50 rounded-[4rem] p-12 border border-slate-100 shadow-inner relative z-10">
+                    <div class="space-y-6">
+                        <div class="bg-white p-6 rounded-3xl shadow-sm flex items-center justify-between opacity-40">
+                            <span class="font-bold text-slate-400 italic">1. Remote AI Triage</span>
+                            <span class="text-[10px] font-bold bg-slate-100 px-2 py-1 rounded">CTAS 4</span>
+                        </div>
+                        <div class="bg-white p-8 rounded-[2rem] shadow-2xl flex items-center justify-between border-2 border-blue-500 scale-105 relative bg-white">
+                            <div class="flex items-center space-x-4">
+                                <div class="bg-blue-600 text-white p-3 rounded-2xl animate-pulse shadow-lg"><i class="fas fa-bell"></i></div>
+                                <div>
+                                    <p class="text-xs font-black text-blue-600 uppercase">Just-In-Time</p>
+                                    <p class="text-xl font-black italic">"Time to head to ER"</p>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-3xl font-black text-slate-900 leading-none tracking-tighter">15</p>
+                                <p class="text-[10px] font-bold text-slate-400 uppercase">Mins</p>
+                            </div>
+                        </div>
+                        <div class="bg-white p-6 rounded-3xl shadow-sm flex items-center justify-between opacity-40">
+                            <span class="font-bold text-slate-400 italic">3. Clinical Intake</span>
+                            <i class="fas fa-check-circle text-emerald-500"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="absolute -bottom-10 -left-10 w-64 h-64 bg-blue-100 rounded-full blur-3xl opacity-40"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="lwbs" class="py-32 px-8 bg-slate-950 text-white">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-20 items-center">
+            <div>
+                <h2 class="text-5xl font-extrabold tracking-tighter mb-8 italic">Eliminate the <br><span class="text-blue-500">LWBS Risk.</span></h2>
+                <p class="text-slate-400 text-lg leading-relaxed mb-12">
+                    "Left Without Being Seen" (LWBS) is Ontario's greatest clinical liability. MedRush engages low-acuity patients at home, ensuring they remain in your care continuum without crowding your lobby.
+                </p>
+                <div class="grid grid-cols-2 gap-6">
+                    <div class="p-8 bg-slate-900 border border-slate-800 rounded-3xl">
+                        <p class="text-4xl font-black text-blue-500">-22%</p>
+                        <p class="text-[10px] font-bold text-slate-500 uppercase tracking-widest mt-2">Patient Walkouts</p>
+                    </div>
+                    <div class="p-8 bg-slate-900 border border-slate-800 rounded-3xl">
+                        <p class="text-4xl font-black text-blue-500">+18%</p>
+                        <p class="text-[10px] font-bold text-slate-500 uppercase tracking-widest mt-2">Nurse Retention</p>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-blue-600 p-12 rounded-[4rem] text-center shadow-2xl relative overflow-hidden">
+                <i class="fas fa-chart-pie text-[20rem] absolute -bottom-20 -right-20 opacity-10"></i>
+                <h3 class="text-2xl font-bold mb-6 italic">Operational Dividend</h3>
+                <p class="text-blue-100 text-sm mb-8">Est. annual savings for GTA community hospital:</p>
+                <p class="text-7xl font-black italic tracking-tighter">$425,000</p>
+                <p class="text-xs font-bold uppercase mt-8 opacity-60">Recaptured through optimized staffing</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="how" class="py-32 px-8 bg-white text-center">
+        <div class="max-w-4xl mx-auto mb-20">
+            <h2 class="text-5xl font-black tracking-tighter italic mb-6">One Master Queue.</h2>
+            <p class="text-slate-500 text-xl font-light">The MedRush Sync Engine merges virtual demand with physical arrivals in real-time.</p>
+        </div>
+        <div class="max-w-7xl mx-auto grid md:grid-cols-3 gap-12 text-left">
+            <div class="space-y-6 p-8">
+                <div class="text-blue-600 text-3xl"><i class="fas fa-mobile-screen"></i></div>
+                <h4 class="text-xl font-bold italic uppercase tracking-tight">1. App Join</h4>
+                <p class="text-slate-500 text-sm leading-relaxed">Patients self-triage at home. Low-acuity cases are assigned a virtual spot and told exactly when to travel.</p>
+            </div>
+            <div class="space-y-6 p-10 bg-slate-50 rounded-[3rem] border border-blue-100 shadow-xl shadow-blue-50 relative">
+                <div class="text-blue-600 text-3xl"><i class="fas fa-sync"></i></div>
+                <h4 class="text-xl font-bold italic uppercase tracking-tight text-blue-600">2. Hybrid Sync</h4>
+                <p class="text-slate-500 text-sm leading-relaxed font-semibold">Our core logic instantly re-sorts virtual slots when physical CTAS 1-3 emergencies arrive on-site.</p>
+            </div>
+            <div class="space-y-6 p-8">
+                <div class="text-blue-600 text-3xl"><i class="fas fa-tablet-button"></i></div>
+                <h4 class="text-xl font-bold italic uppercase tracking-tight">3. Lobby Kiosk</h4>
+                <p class="text-slate-500 text-sm leading-relaxed">Walk-ins register via standalone MedRush kiosks, ensuring your staff never has to touch the queue software.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="onboarding" class="py-32 px-8 bg-slate-50 border-t border-slate-100">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-4xl font-black text-center mb-20 italic">The Path to Deployment.</h2>
+            <div class="space-y-6">
+                <div class="phase-card bg-white p-12 rounded-[3rem] flex items-center space-x-10 shadow-sm hover:shadow-2xl">
+                    <div class="text-5xl font-black text-blue-100">01</div>
+                    <div>
+                        <h4 class="text-xl font-bold italic mb-2">Isolated Pilot (14 Days)</h4>
+                        <p class="text-slate-500 text-sm">Standalone Kiosks deployed with zero IT integration. We prove the flow and capture CTAS 4/5 data manually.</p>
+                    </div>
+                </div>
+                <div class="phase-card bg-white p-12 rounded-[3rem] flex items-center space-x-10 opacity-50">
+                    <div class="text-5xl font-black text-slate-100">02</div>
+                    <div>
+                        <h4 class="text-xl font-bold italic mb-2">HIS API Integration (30 Days)</h4>
+                        <p class="text-slate-500 text-sm">Full HL7 FHIR sync with Epic or Meditech. Data flows automatically from the registration desk to MedRush.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="pilot" class="py-40 px-8 bg-blue-600 relative overflow-hidden">
+        <div class="max-w-5xl mx-auto bg-white p-16 md:p-24 rounded-[4rem] shadow-3xl relative z-10">
+            <div class="text-center mb-16">
+                <h2 class="text-6xl font-black tracking-tighter mb-4 italic leading-tight">Initiate Your <br>Pilot Assessment.</h2>
+                <p class="text-slate-500 font-medium max-w-sm mx-auto">Includes Clinical Liability documentation and EHR mapping specifications.</p>
+            </div>
+            <form class="space-y-4 max-w-2xl mx-auto" onsubmit="event.preventDefault(); alert('Transmission Received. A Clinical Operations partner will contact you shortly.')">
+                <div class="grid md:grid-cols-2 gap-4">
+                    <input type="text" placeholder="Full Name" class="w-full px-8 py-5 rounded-2xl bg-slate-50 border border-slate-100 outline-none focus:ring-2 focus:ring-blue-600 font-bold transition" required>
+                    <input type="email" placeholder="Institutional Email" class="w-full px-8 py-5 rounded-2xl bg-slate-50 border border-slate-100 outline-none focus:ring-2 focus:ring-blue-600 font-bold transition" required>
+                </div>
+                <input type="text" placeholder="Hospital / Network Name" class="w-full px-8 py-5 rounded-2xl bg-slate-50 border border-slate-100 outline-none focus:ring-2 focus:ring-blue-600 font-bold transition" required>
+                <button type="submit" class="w-full bg-slate-950 text-white py-6 rounded-2xl font-black text-xl hover:bg-blue-700 transition active:scale-95 shadow-xl shadow-blue-900/40">
+                    REQUEST INTEGRATION DECK
+                </button>
+                <p class="text-center text-[10px] font-black text-slate-400 uppercase tracking-widest mt-8 italic">Built for the frontline. Engineered in Ontario.</p>
+            </form>
+        </div>
+    </section>
+
+    <footer class="py-20 bg-white border-t border-slate-100 text-center">
+        <p class="text-[10px] font-black uppercase tracking-[0.4em] text-slate-300">MedRush Technologies | Toronto, Ontario | Transforming Emergency Medicine</p>
+    </footer>
+
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
